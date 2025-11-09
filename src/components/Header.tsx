@@ -42,6 +42,22 @@ export default function Header() {
           <li><NavLink to="/demobot" style={getActiveLinkStyle} className="text-base font-semibold leading-6">Demo do Bot</NavLink></li>
           <li><NavLink to="/faq" style={getActiveLinkStyle} className="text-base font-semibold leading-6">FAQ</NavLink></li>
           <li><NavLink to="/contato" style={getActiveLinkStyle} className="text-base font-semibold leading-6">Contato</NavLink></li>
+        
+          <li className="flex items-center gap-3 ml-6">
+            <NavLink 
+              to="/auth" 
+              className="text-sky-600 font-semibold hover:underline"
+            >
+              Entrar
+            </NavLink>
+
+            <NavLink 
+              to="/register" 
+              className="bg-sky-500 hover:bg-sky-600 text-white font-semibold px-4 py-2 rounded-lg shadow-md transition"
+            >
+              Cadastre-se
+            </NavLink>
+          </li>
         </ul>
       </nav>
 
@@ -70,11 +86,59 @@ export default function Header() {
             <div className="mt-6 flow-root">
               <div className="-my-6 divide-y divide-gray-500/10">
                 <div className="space-y-2 py-6">
-                  <NavLink to="/" onClick={() => setIsMenuOpen(false)} className="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50">Início</NavLink>
-                  <NavLink to="/integrantes" onClick={() => setIsMenuOpen(false)} className="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50">Integrantes</NavLink>
-                  <NavLink to="/demobot" onClick={() => setIsMenuOpen(false)} className="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50">Demo do Bot</NavLink>
-                  <NavLink to="/faq" onClick={() => setIsMenuOpen(false)} className="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50">FAQ</NavLink>
-                  <NavLink to="/contato" onClick={() => setIsMenuOpen(false)} className="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50">Contato</NavLink>
+                  <NavLink
+                    to="/"
+                    onClick={() => setIsMenuOpen(false)}
+                    className="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50"
+                  >
+                    Início
+                  </NavLink>
+                  <NavLink
+                    to="/integrantes"
+                    onClick={() => setIsMenuOpen(false)}
+                    className="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50"
+                  >
+                    Integrantes
+                  </NavLink>
+                  <NavLink
+                    to="/demobot"
+                    onClick={() => setIsMenuOpen(false)}
+                    className="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50"
+                  >
+                    Demo do Bot
+                  </NavLink>
+                  <NavLink
+                    to="/faq"
+                    onClick={() => setIsMenuOpen(false)}
+                    className="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50"
+                  >
+                    FAQ
+                  </NavLink>
+                  <NavLink
+                    to="/contato"
+                    onClick={() => setIsMenuOpen(false)}
+                    className="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50"
+                  >
+                    Contato
+                  </NavLink>
+
+                  <div className="mt-6 flex flex-col gap-3">
+                    <NavLink
+                      to="/auth"
+                      onClick={() => setIsMenuOpen(false)}
+                      className="text-sky-600 font-semibold hover:underline text-center"
+                    >
+                      Entrar
+                    </NavLink>
+
+                    <NavLink
+                      to="/register"
+                      onClick={() => setIsMenuOpen(false)}
+                      className="bg-sky-500 hover:bg-sky-600 text-white font-semibold px-4 py-2 rounded-lg shadow-md transition text-center"
+                    >
+                      Cadastre-se
+                    </NavLink>
+                  </div>
                 </div>
               </div>
             </div>
