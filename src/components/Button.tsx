@@ -10,6 +10,7 @@ interface ButtonProps {
   className?: string;
   type?: "button" | "submit"; 
   fullWidth?: boolean;
+  disabled?: boolean;
 }
 
 const Button: React.FC<ButtonProps> = ({
@@ -19,19 +20,23 @@ const Button: React.FC<ButtonProps> = ({
   to,
   variant = 'primary',
   className,
-    type = "button", 
+  type = "button", 
   fullWidth = false, 
+  disabled = false,
 }) => {
   const baseClasses =
-    "font-bold py-3 px-8 rounded-full transition-colors duration-300 shadow-md text-lg";
+    'font-bold py-3 px-8 rounded-lg transition-colors duration-300 shadow-md text-lg focus:outline-none focus:ring-2 focus:ring-offset-2';
 
   const variantClasses = {
-    primary: "bg-blue-600 hover:bg-blue-700 text-white border border-blue-600",
-    secondary: 'bg-gray-200 hover:bg-gray-300 text-gray-800',
-    outline: 'bg-transparent border-2 border-hc-blue text-hc-blue hover:bg-hc-blue hover:text-white',
+    primary: 'bg-sky-500 hover:bg-sky-600 text-white border border-sky-500 focus:ring-sky-500',
+    secondary: 'bg-white text-sky-600 border border-sky-500 hover:bg-sky-50 focus:ring-sky-500',
+    outline: 'bg-transparent border-2 border-sky-500 text-sky-500 hover:bg-sky-600 hover:text-white focus:ring-sky-500',
   };
-
   const widthClass = fullWidth ? "w-full" : "";
+
+  const disabledClasses = disabled
+    ? 'opacity-50 cursor-not-allowed hover:bg-blue-600'
+    : '';
 
   const allClasses = `${baseClasses} ${variantClasses[variant]} ${className || ''}`;
 
@@ -60,7 +65,7 @@ const Button: React.FC<ButtonProps> = ({
   }
 
   return (
-    <button type="button" className={allClasses} onClick={onClick}>
+    <button type="button" className={allClasses} onClick={onClick} disabled={disabled} >
       {children}
     </button>
   );

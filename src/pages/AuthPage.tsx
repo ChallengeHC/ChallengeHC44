@@ -1,22 +1,47 @@
 import React, { useState } from "react";
 import InputField from "../components/InputField";
 import Button from "../components/Button";
+import AuthCard from "../components/AuthCard";
+import AuthTitle from "../components/AuthTitle";
 
-const AuthPage: React.FC = () => {
+function AuthPage() {
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
+  const [erros, setErros] = useState<{ email?: string; senha?: string }>({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+   const validar = () => {
+    const novosErros: { email?: string; senha?: string } = {};
+
+    if (!email || !/^\S+@\S+\.\S+$/.test(email)) {
+      novosErros.email = "Digite um e-mail válido.";
+    }
+
+    if (!senha || senha.length < 4) {
+      novosErros.senha = "A senha deve ter pelo menos 4 caracteres.";
+    }
+
+    setErros(novosErros);
+    return Object.keys(novosErros).length === 0;
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const loginData = { email, senha };
-    console.log("Dados de login:", loginData);
-    alert("Login enviado! (Verifique o console para ver os dados)");
+    if (!validar()) return;
+
+    try {
+      setIsSubmitting(true);
+      console.log({ email, senha });
+      alert("Login simulado com sucesso!");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
-    <div className="py-12 px-4 bg-sky-200"> 
-      <div className="max-w-4xl mx-auto">
-        <header className="text-center mb-12">
+    <div className="py-12 px-4 bg-gradient-to-b from-sky-100 to-sky-200 min-h-screen flex justify-center items-center">
+      <div className="max-w-4xl w-full">
+        <header className="text-center mb-8">
           <h1 className="text-4xl font-extrabold text-gray-900 mb-3">
             Acesse sua conta
           </h1>
@@ -25,21 +50,18 @@ const AuthPage: React.FC = () => {
           </p>
         </header>
 
+        <AuthCard>
+          <AuthTitle title="Entrar" />
 
-        <form
-          onSubmit={handleSubmit}
-          className="bg-white p-8 rounded-2xl shadow-lg max-w-2xl mx-auto" 
-        >
-          <h2 className="text-2xl font-bold text-gray-800 mb-8">Entrar</h2>
-
-          <div className="space-y-6">
+          <form className="flex flex-col gap-4 mt-4" onSubmit={handleSubmit}>
             <InputField
               label="E-mail"
               id="email"
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              helperText="Digite seu e-mail cadastrado."
+              helperText={erros.email || "Digite seu e-mail cadastrado"}
+              variant="light"
             />
 
             <InputField
@@ -48,26 +70,28 @@ const AuthPage: React.FC = () => {
               type="password"
               value={senha}
               onChange={(e) => setSenha(e.target.value)}
-              helperText="Digite sua senha de acesso."
+              helperText={erros.senha || "Digite sua senha de acesso"}
+              variant="light"
             />
-          </div>
 
-          <div className="mt-8">
-            <Button type="submit" fullWidth>
-              Entrar
+            <Button type="submit" fullWidth disabled={isSubmitting}>
+              {isSubmitting ? "Entrando..." : "Entrar"}
             </Button>
-          </div>
+          </form>
 
-          <p className="text-sm text-gray-600 text-center mt-6">
+          <p className="text-center text-sm text-gray-600 mt-4">
             Ainda não tem uma conta?{" "}
-            <a href="#" className="text-sky-700 font-semibold hover:underline">
+            <a
+              href="#"
+              className="text-sky-600 font-semibold hover:underline"
+            >
               Cadastre-se
             </a>
           </p>
-        </form>
+        </AuthCard>
       </div>
     </div>
   );
-};
+}
 
 export default AuthPage;
