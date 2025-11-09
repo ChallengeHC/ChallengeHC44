@@ -6,7 +6,9 @@ import IntegrantesPage from "./pages/IntegrantesPage";
 import FaqPage from "./pages/FaqPage";
 import DemoBotPage from "./pages/DemoBotPage";
 import ContatoPage from "./pages/ContatoPage";
-import AuthPage from "./pages/AuthPage"; 
+import AuthPage from "./pages/AuthPage";
+import RegisterPage from "./pages/RegisterPage";
+
 
 import Header from "./components/Header";
 import Footer from "./components/Footer";
@@ -33,6 +35,7 @@ export default function App() {
           <Route path="/faq" element={<FaqPage />} />
           <Route path="/demobot" element={<DemoBotPage />} />
           <Route path="/contato" element={<ContatoPage />} />
+          <Route path="/register" element={<RegisterPage />} />
         </Route>
 
       
