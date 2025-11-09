@@ -1,14 +1,14 @@
-// src/components/ProblemSection.tsx
+
 
 import React from 'react';
 import ProblemCard from './ProblemCard';
 
-// Seus imports de ícones
+
 import iconeX from '../assets/icone-x.png';
 import iconeRelogio from '../assets/icone-relogio.png';
 import iconePergunta from '../assets/icone-pergunta.png';
 
-// TEXTO DAS DESCRIÇÕES ATUALIZADO AQUI
+
 const problemsData = [
   {
     icon: iconeX,

@@ -11,7 +11,7 @@ const ChatbotDemo = () => {
 
       <div className="p-4 space-y-4 max-h-96 overflow-y-auto flex-grow">
         
-        {/* ... (toda a conversa fica aqui, sem alterações) ... */}
+   
         <div className="flex justify-start">
           <div className="bg-sky-500 text-white px-4 py-2 rounded-xl max-w-[75%]">
             Olá! Sou o assistente virtual do HC. Estou aqui para ajudar com sua teleconsulta. Como posso te ajudar hoje?
@@ -56,7 +56,7 @@ const ChatbotDemo = () => {
         </div>
       </div>
 
-      {/* A COR DE FUNDO FOI ALTERADA AQUI: de 'bg-white' para 'bg-gray-50' */}
+      
       <div className="border-t p-4 bg-blue-100 rounded-b-2xl flex items-center space-x-2 flex-shrink-0">
         <input
           type="text"

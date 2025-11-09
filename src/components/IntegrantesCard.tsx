@@ -1,4 +1,4 @@
-// src/components/IntegrantesCard.tsx
+
 
 import React from 'react';
 

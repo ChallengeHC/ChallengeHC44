@@ -3,11 +3,10 @@ import Button from '../components/Button';
 
 export default function Hero() {
   return (
-    // Esta seção agora herda a cor de fundo definida no MainLayout (App.tsx),
-    // que é onde a cor deve ser definida para toda a aplicação.
+
     <section className="py-8 px-4">
       <div className="max-w-6xl mx-auto">
-        {/* Card branco, mantendo o contraste com o fundo azul claro (bg-blue-50) global */}
+
         <div className="bg-white text-gray-800 p-10 md:p-16 rounded-xl shadow-2xl"> 
           
           <h1 className="text-3xl md:text-4xl font-extrabold mb-6">

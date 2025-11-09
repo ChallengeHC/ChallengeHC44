@@ -1,7 +1,7 @@
 import React from 'react';
 import ChatDemo from "../components/ChatbotDemo";
 import checkIcon from '../assets/check-circle.png';
-import Button from '../components/Button'; // 1. BOTÃO IMPORTADO
+import Button from '../components/Button'; 
 
 const SolutionSection = () => {
   const benefits = [
@@ -18,7 +18,7 @@ const SolutionSection = () => {
       </div>
 
       <div className="max-w-6xl mx-auto bg-white rounded-2xl shadow-lg p-8 lg:p-12 grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
-        {/* Coluna Esquerda */}
+        
         <div>
           <h3 className="text-2xl font-bold text-gray-800 mb-4">
             Chatbot Assistente para Teleconsultas
@@ -36,7 +36,7 @@ const SolutionSection = () => {
           </ul>
         </div>
 
-        {/* Coluna Direita */}
+        
         <div>
           <h3 className="text-xl font-semibold text-center text-gray-800 mb-2">
             Demonstração do Chatbot
@@ -48,7 +48,7 @@ const SolutionSection = () => {
         </div>
       </div>
       
-      {/* ATUALIZADO: Cenário 2 - Leva para a rota /demobot */}
+      
       <div className="text-center mt-12">
         <Button to="/demobot" variant="primary">
           Veja nosso Bot

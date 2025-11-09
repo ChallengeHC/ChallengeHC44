@@ -1,6 +1,6 @@
 import React from 'react';
 
-// 1. RENOMEADO: A interface de props agora corresponde ao nome do componente.
+
 interface NossaSolucaoProps {
   icon: string;
   title: string;
@@ -8,7 +8,7 @@ interface NossaSolucaoProps {
   iconBgClass: string;
 }
 
-// 2. NOME ATUALIZADO: O nome do componente está correto.
+
 const NossaSolucao: React.FC<NossaSolucaoProps> = ({ icon, title, description, iconBgClass }) => {
   return (
     <div className="bg-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300">
@@ -25,5 +25,5 @@ const NossaSolucao: React.FC<NossaSolucaoProps> = ({ icon, title, description, i
   );
 };
 
-// 3. EXPORT CORRIGIDO: Agora exporta o componente correto.
+
 export default NossaSolucao;

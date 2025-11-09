@@ -8,6 +8,8 @@ interface ButtonProps {
   to?: string;   
   variant?: 'primary' | 'secondary' | 'outline';
   className?: string;
+  type?: "button" | "submit"; 
+  fullWidth?: boolean;
 }
 
 const Button: React.FC<ButtonProps> = ({
@@ -17,15 +19,19 @@ const Button: React.FC<ButtonProps> = ({
   to,
   variant = 'primary',
   className,
+    type = "button", 
+  fullWidth = false, 
 }) => {
   const baseClasses =
-    'font-bold py-3 px-8 rounded-full transition-colors duration-300 shadow-md text-lg';
+    "font-bold py-3 px-8 rounded-full transition-colors duration-300 shadow-md text-lg";
 
   const variantClasses = {
-    primary: 'bg-hc-blue hover:bg-hc-blue-dark text-white border border-white',
+    primary: "bg-blue-600 hover:bg-blue-700 text-white border border-blue-600",
     secondary: 'bg-gray-200 hover:bg-gray-300 text-gray-800',
     outline: 'bg-transparent border-2 border-hc-blue text-hc-blue hover:bg-hc-blue hover:text-white',
   };
+
+  const widthClass = fullWidth ? "w-full" : "";
 
   const allClasses = `${baseClasses} ${variantClasses[variant]} ${className || ''}`;
 
