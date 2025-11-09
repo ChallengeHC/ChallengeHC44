@@ -3,6 +3,8 @@ import InputField from "../components/InputField";
 import Button from "../components/Button";
 import AuthCard from "../components/AuthCard";
 import AuthTitle from "../components/AuthTitle";
+import Header from "../components/Header";
+import Footer from "../components/Footer";
 
 function AuthPage() {
   const [email, setEmail] = useState("");
@@ -38,10 +40,15 @@ function AuthPage() {
     }
   };
 
-  return (
-    <div className="min-h-screen bg-gradient-to-b from-sky-100 to-sky-200 flex flex-col justify-center items-center px-4"> {/* novo */}
+return (
+  <div className="min-h-screen bg-gradient-to-b from-sky-100 to-sky-200 flex flex-col">
+    <header>
+      <Header />
+    </header>
+
+    <main className="flex-grow flex flex-col justify-center items-center px-4">
       <div className="max-w-4xl w-full">
-        <header className="text-center mb-6"> 
+        <header className="text-center mb-6">
           <h1 className="text-4xl font-extrabold text-gray-900 mb-2">
             Acesse sua conta
           </h1>
@@ -50,7 +57,7 @@ function AuthPage() {
           </p>
         </header>
 
-        <div className="flex justify-center"> 
+        <div className="flex justify-center">
           <AuthCard>
             <AuthTitle title="Entrar" />
 
@@ -92,8 +99,14 @@ function AuthPage() {
           </AuthCard>
         </div>
       </div>
-    </div>
-  );
+    </main>
+
+    <footer className="mt-auto">
+      <Footer />
+    </footer>
+  </div>
+);
+
 }
 
 export default AuthPage;
