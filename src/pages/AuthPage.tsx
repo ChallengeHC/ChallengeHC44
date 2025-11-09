@@ -10,7 +10,7 @@ function AuthPage() {
   const [erros, setErros] = useState<{ email?: string; senha?: string }>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-   const validar = () => {
+  const validar = () => {
     const novosErros: { email?: string; senha?: string } = {};
 
     if (!email || !/^\S+@\S+\.\S+$/.test(email)) {
@@ -39,10 +39,10 @@ function AuthPage() {
   };
 
   return (
-    <div className="py-12 px-4 bg-gradient-to-b from-sky-100 to-sky-200 min-h-screen flex justify-center items-center">
+    <div className="min-h-screen bg-gradient-to-b from-sky-100 to-sky-200 flex flex-col justify-center items-center px-4"> {/* novo */}
       <div className="max-w-4xl w-full">
-        <header className="text-center mb-8">
-          <h1 className="text-4xl font-extrabold text-gray-900 mb-3">
+        <header className="text-center mb-6"> 
+          <h1 className="text-4xl font-extrabold text-gray-900 mb-2">
             Acesse sua conta
           </h1>
           <p className="text-lg text-gray-700">
@@ -50,45 +50,47 @@ function AuthPage() {
           </p>
         </header>
 
-        <AuthCard>
-          <AuthTitle title="Entrar" />
+        <div className="flex justify-center"> 
+          <AuthCard>
+            <AuthTitle title="Entrar" />
 
-          <form className="flex flex-col gap-4 mt-4" onSubmit={handleSubmit}>
-            <InputField
-              label="E-mail"
-              id="email"
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              helperText={erros.email || "Digite seu e-mail cadastrado"}
-              variant="light"
-            />
+            <form className="flex flex-col gap-4 mt-4" onSubmit={handleSubmit}>
+              <InputField
+                label="E-mail"
+                id="email"
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                helperText={erros.email || "Digite seu e-mail cadastrado"}
+                variant="light"
+              />
 
-            <InputField
-              label="Senha"
-              id="senha"
-              type="password"
-              value={senha}
-              onChange={(e) => setSenha(e.target.value)}
-              helperText={erros.senha || "Digite sua senha de acesso"}
-              variant="light"
-            />
+              <InputField
+                label="Senha"
+                id="senha"
+                type="password"
+                value={senha}
+                onChange={(e) => setSenha(e.target.value)}
+                helperText={erros.senha || "Digite sua senha de acesso"}
+                variant="light"
+              />
 
-            <Button type="submit" fullWidth disabled={isSubmitting}>
-              {isSubmitting ? "Entrando..." : "Entrar"}
-            </Button>
-          </form>
+              <Button type="submit" fullWidth disabled={isSubmitting}>
+                {isSubmitting ? "Entrando..." : "Entrar"}
+              </Button>
+            </form>
 
-          <p className="text-center text-sm text-gray-600 mt-4">
-            Ainda não tem uma conta?{" "}
-            <a
-              href="#"
-              className="text-sky-600 font-semibold hover:underline"
-            >
-              Cadastre-se
-            </a>
-          </p>
-        </AuthCard>
+            <p className="text-center text-sm text-gray-600 mt-4">
+              Ainda não tem uma conta?{" "}
+              <a
+                href="#"
+                className="text-sky-600 font-semibold hover:underline"
+              >
+                Cadastre-se
+              </a>
+            </p>
+          </AuthCard>
+        </div>
       </div>
     </div>
   );
