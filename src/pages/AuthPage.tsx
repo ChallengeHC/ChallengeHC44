@@ -5,6 +5,7 @@ import AuthCard from "../components/AuthCard";
 import AuthTitle from "../components/AuthTitle";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import { Link } from "react-router-dom";
 
 function AuthPage() {
   const [email, setEmail] = useState("");
@@ -89,12 +90,12 @@ return (
 
             <p className="text-center text-sm text-gray-600 mt-4">
               Ainda não tem uma conta?{" "}
-              <a
-                href="#"
+              <Link
+                to="/register"
                 className="text-sky-600 font-semibold hover:underline"
               >
                 Cadastre-se
-              </a>
+              </Link>
             </p>
           </AuthCard>
         </div>

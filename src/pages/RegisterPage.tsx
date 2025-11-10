@@ -5,6 +5,8 @@ import InputField from "../components/InputField";
 import Button from "../components/Button";
 import AuthCard from "../components/AuthCard";
 import AuthTitle from "../components/AuthTitle";
+import { Link } from "react-router-dom";
+
 
 function RegisterPage() {
   const [form, setForm] = useState({
@@ -125,12 +127,12 @@ function RegisterPage() {
 
               <p className="text-center text-sm text-gray-600 mt-4">
                 Já tem uma conta?{" "}
-                <a
-                  href="/auth"
+                <Link
+                  to="/auth"
                   className="text-sky-600 font-semibold hover:underline"
                 >
                   Entrar
-                </a>
+                </Link>
               </p>
             </AuthCard>
           </div>
