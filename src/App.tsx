@@ -36,10 +36,8 @@ export default function App() {
           <Route path="/demobot" element={<DemoBotPage />} />
           <Route path="/contato" element={<ContatoPage />} />
           <Route path="/register" element={<RegisterPage />} />
+          <Route path="/auth" element={<AuthPage />} />
         </Route>
-
-      
-        <Route path="/auth" element={<AuthPage />} />
       </Routes>
     </BrowserRouter>
   );

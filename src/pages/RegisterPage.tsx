@@ -59,10 +59,10 @@ function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-sky-100 to-sky-200 flex flex-col">
+    <div className="flex flex-col flex-grow">
       <Header />
 
-      <main className="flex-grow flex flex-col justify-center items-center px-4">
+      <main className="flex-grow flex flex-col justify-center items-center px-4 pt-16">
         <div className="max-w-4xl w-full">
           <header className="text-center mb-6">
             <h1 className="text-4xl font-extrabold text-gray-900 mb-2">
@@ -137,7 +137,6 @@ function RegisterPage() {
         </div>
       </main>
 
-      <Footer />
     </div>
   );
 }

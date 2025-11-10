@@ -6,7 +6,7 @@ interface AuthCardProps {
 
 function AuthCard({ children }: AuthCardProps) {
   return (
-    <div className="bg-white/80 backdrop-blur-md p-8 rounded-2xl shadow-lg w-full max-w-md"> {/* novo */}
+    <div className="bg-sky-200 p-8 rounded-2xl shadow-lg max-w-2xl mx-auto"> 
       {children}
     </div>
   );
