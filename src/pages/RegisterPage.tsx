@@ -8,6 +8,7 @@ import AuthTitle from "../components/AuthTitle";
 import { Link } from "react-router-dom";
 
 
+
 function RegisterPage() {
   const [form, setForm] = useState({
     nome: "",
@@ -49,16 +50,33 @@ function RegisterPage() {
     setForm((prev) => ({ ...prev, [id]: value }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!validar()) return;
+const handleSubmit = async (e: React.FormEvent) => {
+  e.preventDefault();
+  if (!validar()) return;
 
-    setIsSubmitting(true);
-    console.log("Cadastro:", form);
-    alert("Cadastro simulado com sucesso!");
-    setIsSubmitting(false);
+  setIsSubmitting(true);
+
+  try {
+    const response = await api.post("/usuarios", {
+      nomeUsuario: form.nome,
+      emailUsuario: form.email,
+      senhaUsuario: form.senha,
+      idadeUsuario: 0, 
+      dataCadastro: new Date().toISOString().split("T")[0],
+    });
+
+    console.log("✅ Usuário cadastrado:", response.data);
+    alert("Usuário cadastrado com sucesso!");
+
     setForm({ nome: "", email: "", senha: "", confirmarSenha: "" });
-  };
+  } catch (error) {
+    console.error("❌ Erro ao cadastrar:", error);
+    alert("Erro ao cadastrar o usuário. Verifique o console.");
+  } finally {
+    setIsSubmitting(false);
+  }
+};
+
 
   return (
     <div className="flex flex-col flex-grow">
