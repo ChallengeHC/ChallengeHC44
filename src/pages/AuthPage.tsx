@@ -6,6 +6,7 @@ import AuthTitle from "../components/AuthTitle";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import { Link } from "react-router-dom";
+import { loginUsuario } from "../api/api";
 
 function AuthPage() {
   const [email, setEmail] = useState("");
@@ -30,16 +31,18 @@ function AuthPage() {
 
 const handleSubmit = async (e: React.FormEvent) => {
   e.preventDefault();
-  const valido = validar();
-
-  if (!valido) {
-    return;
-  }
+  if (!validar()) return;
 
   try {
     setIsSubmitting(true);
-    console.log({ email, senha });
-    alert("Login simulado com sucesso!");
+    const resultado = await loginUsuario(email, senha);
+
+    if (resultado.sucesso) {
+      alert("Login realizado com sucesso!");
+      console.log("Usuário logado:", resultado.usuario);
+    } else {
+      alert(resultado.mensagem);
+    }
   } finally {
     setIsSubmitting(false);
   }
