@@ -77,7 +77,7 @@ function RegisterPage() {
 
           <div className="flex justify-center">
             <AuthCard>
-              <AuthTitle title="Cadastro" />
+               <h2 className="text-3xl font-bold text-gray-900 text-center mb-6">Cadastro</h2>
 
               <form className="flex flex-col gap-4 mt-4" onSubmit={handleSubmit}>
                 <InputField

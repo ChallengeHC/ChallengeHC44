@@ -65,7 +65,12 @@ const Button: React.FC<ButtonProps> = ({
   }
 
   return (
-    <button type="button" className={allClasses} onClick={onClick} disabled={disabled} >
+    <button
+      type={type} 
+      className={`${allClasses} ${widthClass} ${disabledClasses}`}
+      onClick={onClick}
+      disabled={disabled}
+    >
       {children}
     </button>
   );

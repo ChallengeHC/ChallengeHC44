@@ -28,18 +28,23 @@ function AuthPage() {
     return Object.keys(novosErros).length === 0;
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!validar()) return;
+const handleSubmit = async (e: React.FormEvent) => {
+  e.preventDefault();
+  const valido = validar();
 
-    try {
-      setIsSubmitting(true);
-      console.log({ email, senha });
-      alert("Login simulado com sucesso!");
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
+  if (!valido) {
+    return;
+  }
+
+  try {
+    setIsSubmitting(true);
+    console.log({ email, senha });
+    alert("Login simulado com sucesso!");
+  } finally {
+    setIsSubmitting(false);
+  }
+};
+
 
 return (
   <div className="flex flex-col flex-grow">
@@ -59,10 +64,10 @@ return (
         </header>
 
         <div className="flex justify-center">
-          <AuthCard>
-            <AuthTitle title="Entrar" />
+          <AuthCard className="w-full max-w-xl p-10">  
+            <h2 className="text-3xl font-bold text-gray-900 text-center mb-6">Entrar</h2> 
 
-            <form className="flex flex-col gap-4 mt-4" onSubmit={handleSubmit}>
+            <form className="flex flex-col gap-6" onSubmit={handleSubmit}>
               <InputField
                 label="E-mail"
                 id="email"

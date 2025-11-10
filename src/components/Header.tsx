@@ -36,29 +36,73 @@ export default function Header() {
         </div>
 
         {}
-        <ul className="hidden lg:flex lg:gap-x-12">
-          <li><NavLink to="/" style={getActiveLinkStyle} className="text-base font-semibold leading-6">Início</NavLink></li>
-          <li><NavLink to="/integrantes" style={getActiveLinkStyle} className="text-base font-semibold leading-6">Integrantes</NavLink></li>
-          <li><NavLink to="/demobot" style={getActiveLinkStyle} className="text-base font-semibold leading-6">Demo do Bot</NavLink></li>
-          <li><NavLink to="/faq" style={getActiveLinkStyle} className="text-base font-semibold leading-6">FAQ</NavLink></li>
-          <li><NavLink to="/contato" style={getActiveLinkStyle} className="text-base font-semibold leading-6">Contato</NavLink></li>
-        
-          <li className="flex items-center gap-3 ml-6">
-            <NavLink 
-              to="/auth" 
-              className="text-sky-600 font-semibold hover:underline"
-            >
-              Entrar
-            </NavLink>
+        <ul className="hidden lg:flex items-center gap-10">
+  <li>
+    <NavLink 
+      to="/" 
+      style={getActiveLinkStyle} 
+      className="text-lg font-semibold leading-6"
+    >
+      Início
+    </NavLink>
+  </li>
 
-            <NavLink 
-              to="/register" 
-              className="bg-sky-500 hover:bg-sky-600 text-white font-semibold px-4 py-2 rounded-lg shadow-md transition"
-            >
-              Cadastre-se
-            </NavLink>
-          </li>
-        </ul>
+  <li>
+    <NavLink 
+      to="/integrantes" 
+      style={getActiveLinkStyle} 
+      className="text-lg font-semibold leading-6"
+    >
+      Integrantes
+    </NavLink>
+  </li>
+
+  <li>
+    <NavLink 
+      to="/demobot" 
+      style={getActiveLinkStyle} 
+      className="text-lg font-semibold leading-6"
+    >
+      Demo do Bot
+    </NavLink>
+  </li>
+
+  <li>
+    <NavLink 
+      to="/faq" 
+      style={getActiveLinkStyle} 
+      className="text-lg font-semibold leading-6"
+    >
+      FAQ
+    </NavLink>
+  </li>
+
+  <li>
+    <NavLink 
+      to="/contato" 
+      style={getActiveLinkStyle} 
+      className="text-lg font-semibold leading-6"
+    >
+      Contato
+    </NavLink>
+  </li>
+
+  <li className="flex items-center gap-4 ml-8">
+    <NavLink 
+      to="/auth" 
+      className="text-sky-600 font-semibold hover:underline text-lg flex items-center leading-6"
+    >
+      Entrar
+    </NavLink>
+
+    <NavLink 
+      to="/register"
+      className="bg-sky-500 hover:bg-sky-600 text-white font-semibold text-lg px-4 py-[6px] rounded-md shadow-md transition flex items-center"
+    >
+      Cadastrar-se
+    </NavLink>
+  </li>
+</ul>
       </nav>
 
       {}
